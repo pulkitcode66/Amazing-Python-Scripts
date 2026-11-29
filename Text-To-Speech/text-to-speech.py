@@ -29,6 +29,13 @@ entry_field = Entry(root, textvariable=Msg, width='60')
 entry_field.place(x=20, y=100)
 
 # define function
+# Complexity (input size n = len(Message), character count read from entry_field):
+# - Theoretical worst-case: O(n) CPU time and O(n) memory to read, encode, and
+#   transmit the text payload in gTTS, plus O(A) audio decode/playback time
+#   proportional to synthesized audio duration A.
+# - Observed local wrapper behavior (with external I/O mocked): O(1) Python
+#   dispatch overhead (5 fixed external calls per invocation) with flat median
+#   nanosecond timings across n in {10, 100, 1000}.
 
 
 def Text_to_speech():

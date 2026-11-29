@@ -1,0 +1,161 @@
+{
+  "task": "R29-T039",
+  "target": "Text-To-Speech/text-to-speech.py::Text_to_speech",
+  "status": "PASS",
+  "tool_versions": {
+    "python": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "gTTS": "not-installed",
+    "playsound": "not-installed",
+    "pytest": "not-installed"
+  },
+  "fixtures": [
+    {
+      "name": "smallest_valid_input",
+      "precondition_lines": [
+        28,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "input": "a",
+      "expected": {
+        "return_value": null,
+        "gtts_text_arg": "a",
+        "save_path": "Data.mp3",
+        "playsound_path": "Data.mp3",
+        "remove_path": "Data.mp3",
+        "call_counts": {
+          "gTTS": 1,
+          "save": 1,
+          "playsound": 1,
+          "remove": 1
+        }
+      },
+      "actual": {
+        "return_value": null,
+        "gtts_text_arg": "a",
+        "save_path": "Data.mp3",
+        "playsound_path": "Data.mp3",
+        "remove_path": "Data.mp3",
+        "call_counts": {
+          "gTTS": 1,
+          "save": 1,
+          "playsound": 1,
+          "remove": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "ordinary_input",
+      "precondition_lines": [
+        28,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "input": "Hello, welcome to Text to Speech!",
+      "expected": {
+        "return_value": null,
+        "gtts_text_arg": "Hello, welcome to Text to Speech!",
+        "save_path": "Data.mp3",
+        "playsound_path": "Data.mp3",
+        "remove_path": "Data.mp3",
+        "call_counts": {
+          "gTTS": 1,
+          "save": 1,
+          "playsound": 1,
+          "remove": 1
+        }
+      },
+      "actual": {
+        "return_value": null,
+        "gtts_text_arg": "Hello, welcome to Text to Speech!",
+        "save_path": "Data.mp3",
+        "playsound_path": "Data.mp3",
+        "remove_path": "Data.mp3",
+        "call_counts": {
+          "gTTS": 1,
+          "save": 1,
+          "playsound": 1,
+          "remove": 1
+        }
+      },
+      "passed": true
+    }
+  ],
+  "scaling_experiment": {
+    "input_size_variable": "n = len(Message) (number of characters in entry_field)",
+    "seed": 42,
+    "repetitions_per_size": 5,
+    "measurements": [
+      {
+        "input_size_n_chars": 10,
+        "repetitions": 5,
+        "operation_counts_per_call": {
+          "entry_get": 1,
+          "gTTS_init": 1,
+          "mp3_save": 1,
+          "playsound": 1,
+          "os_remove": 1
+        },
+        "samples_ns": [
+          28833,
+          25583,
+          22500,
+          22459,
+          21666
+        ],
+        "median_ns": 22500,
+        "range_ns": 7167
+      },
+      {
+        "input_size_n_chars": 100,
+        "repetitions": 5,
+        "operation_counts_per_call": {
+          "entry_get": 1,
+          "gTTS_init": 1,
+          "mp3_save": 1,
+          "playsound": 1,
+          "os_remove": 1
+        },
+        "samples_ns": [
+          24750,
+          38667,
+          48166,
+          24666,
+          22042
+        ],
+        "median_ns": 24750,
+        "range_ns": 26124
+      },
+      {
+        "input_size_n_chars": 1000,
+        "repetitions": 5,
+        "operation_counts_per_call": {
+          "entry_get": 1,
+          "gTTS_init": 1,
+          "mp3_save": 1,
+          "playsound": 1,
+          "os_remove": 1
+        },
+        "samples_ns": [
+          24250,
+          22125,
+          21667,
+          53167,
+          71958
+        ],
+        "median_ns": 24250,
+        "range_ns": 50291
+      }
+    ]
+  }
+}
