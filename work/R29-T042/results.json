@@ -1,0 +1,39 @@
+{
+  "command": [
+    "python3",
+    "tests/test_real_estate_webscrapper.py"
+  ],
+  "returncode": 0,
+  "inputs": {
+    "empty_cards": [],
+    "ordinary_card": "StandardListing literal fields in tests/test_real_estate_webscrapper.py"
+  },
+  "expected": {
+    "empty_cards": [],
+    "ordinary_card": [
+      {
+        "Price": "50L",
+        "Pricepersqft": "5000",
+        "Size": "2 BHK",
+        "Address": "Delhi ",
+        "Carpet Area": "1000 sq.ft."
+      }
+    ]
+  },
+  "actual": {
+    "empty_cards": [],
+    "ordinary_card": [
+      {
+        "Price": "50L",
+        "Pricepersqft": "5000",
+        "Size": "2 BHK",
+        "Address": "Delhi ",
+        "Carpet Area": "1000 sq.ft."
+      }
+    ]
+  },
+  "python": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "stdout": "",
+  "stderr": "test_empty_cards_are_a_supported_boundary (__main__.ListingBoundaryTests.test_empty_cards_are_a_supported_boundary) ... ok\ntest_one_standard_card_has_the_literal_expected_row (__main__.ListingBoundaryTests.test_one_standard_card_has_the_literal_expected_row) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nOK\n"
+}
