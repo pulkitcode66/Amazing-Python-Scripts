@@ -1,0 +1,62 @@
+{
+  "command": [
+    "python3",
+    "tests/test_text_to_speech.py"
+  ],
+  "returncode": 0,
+  "method": "CPU-only operation counts; live synthesis, disk I/O, and playback are mocked.",
+  "measurements": [
+    {
+      "input_size": 1,
+      "repetitions": 5,
+      "operation_counts": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "median_operations": 4,
+      "operation_range": [
+        4,
+        4
+      ]
+    },
+    {
+      "input_size": 16,
+      "repetitions": 5,
+      "operation_counts": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "median_operations": 4,
+      "operation_range": [
+        4,
+        4
+      ]
+    },
+    {
+      "input_size": 256,
+      "repetitions": 5,
+      "operation_counts": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "median_operations": 4,
+      "operation_range": [
+        4,
+        4
+      ]
+    }
+  ],
+  "python": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "stdout": "",
+  "stderr": "test_smallest_and_ordinary_messages_have_explicit_effects (__main__.TextToSpeechTests.test_smallest_and_ordinary_messages_have_explicit_effects) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+}
