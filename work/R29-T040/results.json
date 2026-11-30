@@ -1,0 +1,38 @@
+{
+  "command": [
+    "python3",
+    "tests/test_spelling_checker.py"
+  ],
+  "returncode": 0,
+  "inputs": {
+    "empty": "",
+    "ordinary": "Hello 42, world!",
+    "tokenizer_output": [
+      "Hello",
+      "42",
+      ",",
+      "world",
+      "!"
+    ]
+  },
+  "expected": {
+    "empty": [],
+    "ordinary": [
+      "Hello",
+      "world"
+    ]
+  },
+  "actual": {
+    "empty": [],
+    "ordinary": [
+      "Hello",
+      "world"
+    ]
+  },
+  "mutant": "word.isalpha() changed to not word.isalpha() in a temporary file",
+  "mutant_rejected": true,
+  "python": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "stdout": "",
+  "stderr": "test_alpha_filter_mutant_fails_the_same_named_assertion (__main__.ReadTextFileTests.test_alpha_filter_mutant_fails_the_same_named_assertion) ... ok\ntest_literal_empty_and_ordinary_file_outputs (__main__.ReadTextFileTests.test_literal_empty_and_ordinary_file_outputs) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nOK\n"
+}
