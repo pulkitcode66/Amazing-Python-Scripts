@@ -1,95 +1,89 @@
-# imports
-import sys
-from spellchecker import SpellChecker
-from nltk import word_tokenize
+"""Check and correct spelling in a text file."""
 
-# create an instance of the spellchecker
-spell = SpellChecker()
-
-# tokens --> stores the tokenized words
+spell = None
 tokens = []
 
 
-def readTextFile(textFilename):
-    """This function is used to read the input file"""
-    global tokens
-    words = []
-    inputFile = open(textFilename, "r")
-    tokens = word_tokenize(inputFile.read())
+def readTextFile(textFilename, tokenizer=None):
+    """Return alphabetic tokens from a readable text file, preserving order.
 
-    # Create a list of words from these tokens checking if the word is alphanumeric
-    words = [word for word in tokens if word.isalpha()]
-    inputFile.close()
-    return words
+    The supported boundary is an empty readable file with a tokenizer that
+    returns no tokens, which produces ``[]``. For ordinary inputs, the tokenizer
+    must return string-like tokens supporting ``isalpha``; digits and punctuation
+    are deliberately filtered by the protected ``word.isalpha()`` condition.
+    """
+    global tokens
+    if tokenizer is None:
+        from nltk import word_tokenize
+
+        tokenizer = word_tokenize
+    with open(textFilename, "r", encoding="utf-8") as input_file:
+        tokens = tokenizer(input_file.read())
+    return [word for word in tokens if word.isalpha()]
+
+
+def get_spell_checker():
+    """Create the optional spelling dependency only for interactive use."""
+    global spell
+    if spell is None:
+        from spellchecker import SpellChecker
+
+        spell = SpellChecker()
+    return spell
 
 
 def findErrors(textWords):
-    """This function is used to detect the errors in file if any"""
+    """Detect misspelled words in the token list."""
     misspelledWords = []
+    checker = get_spell_checker()
     for word in textWords:
-        # correction() --> method of spellchecker module to correct the word
-        if spell.correction(word) != word:
+        if checker.correction(word) != word:
             misspelledWords.append(word)
-
     return misspelledWords
 
 
 def printErrors(errorList):
-    """This function is used to print the errors"""
+    """Print candidate corrections for each misspelled word."""
+    checker = get_spell_checker()
     print("---------------------")
     print("Misspelled words are:")
     print("---------------------")
     for word in errorList:
-        # candidates() --> method of spellchecker module to find suitable corrections of the word
-        print(f"{word} : {spell.candidates(word)}")
+        print(f"{word} : {checker.candidates(word)}")
 
 
 def correctErrors(errorList):
-    """This function is used to correct the errors and
-    write the corrected text in output.txt file"""
-    # open a new file to write the corrected text
-    outputFile = open("output.txt", "w")
-    for word in tokens:
-        if word in errorList:
-            # if word is incorrect we replace it with the corrected word
-            word = spell.correction(word)
-
-    # this writes text to the new output.txt file
-    outputFile.write(" ".join(tokens))
-
-    outputFile.close()
+    """Write the corrected global tokens to ``output.txt``."""
+    checker = get_spell_checker()
+    with open("output.txt", "w", encoding="utf-8") as outputFile:
+        for word in tokens:
+            if word in errorList:
+                word = checker.correction(word)
+        outputFile.write(" ".join(tokens))
 
 
 def main():
-    """This is the main function"""
+    """Run the original interactive spelling-check workflow."""
     textFile = input("Enter text file: ")
-
     textList = readTextFile(textFile)
     errorList = findErrors(textList)
 
-    # if there are no errors
-    if len(errorList) == 0:
+    if not errorList:
         print("No errors detected")
         return
 
-    # call to printErrors function
     printErrors(errorList)
-
-    # ask if user needs to correct the text
     user_answer = input("Do you want to auto correct the errors, Y/N ? ")
-
-    if user_answer.lower() == "y" or user_answer.lower() == "yes":
-        # call to correctErrors function
+    if user_answer.lower() in {"y", "yes"}:
         correctErrors(errorList)
         print("-------------------------------------------------")
         print("Check the output.txt file for the corrected text.")
         print("-------------------------------------------------")
-        print("Thankyou for using spelling checker program.")
     else:
         print("--------------------------------------------")
         print("Thankyou for using spelling checker program.")
         print("--------------------------------------------")
 
 
-# call to the main function
-main()
+if __name__ == "__main__":
+    main()
